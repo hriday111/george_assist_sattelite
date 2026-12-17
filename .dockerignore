@@ -1,0 +1,5 @@
+lva-src/.git
+lva-src/.github
+lva-src/.venv
+lva-src/tests
+lva-src/**/__pycache__

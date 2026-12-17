@@ -1,0 +1,31 @@
+.DS_Store
+.idea
+*.log
+tmp/
+
+*.py[cod]
+*.egg
+build
+htmlcov
+
+.projectile
+.venv/
+venv/
+.tox/
+.mypy_cache/
+*.egg-info/
+
+/dist/
+/preferences.json
+/local/
+
+# Docker
+.env
+dev.env
+# Claude Code (local rules and notes)
+.claude/
+CLAUDE.local.md
+
+# Python bytecode
+__pycache__/
+.pytest_cache

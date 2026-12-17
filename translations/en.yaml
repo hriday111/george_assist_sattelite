@@ -1,0 +1,220 @@
+---
+configuration:
+  name:
+    name: Name
+    description: >-
+      Friendly name for this satellite shown in Home Assistant. Leave empty to
+      auto-generate a name based on the device MAC address.
+  port:
+    name: Port
+    description: >-
+      TCP port the ESPHome satellite server listens on (default: 6053).
+  audio_input_device:
+    name: Audio input device
+    description: >-
+      Soundcard name or index for the microphone input. Leave empty to use the
+      system default microphone. Run with debug logging to list available
+      devices.
+  audio_input_block_size:
+    name: Audio input block size
+    description: >-
+      Audio input block size in samples (default: `1024`).
+  audio_output_device:
+    name: Audio output device
+    description: >-
+      mpv audio device name for sound output. Leave empty to use the system
+      default output. Run with debug logging to list available devices.
+  music_output_device:
+    name: Music output device
+    description: >-
+      mpv audio device name used only for music and media playback. Leave empty
+      to use the same device as the audio output device.
+  wake_word:
+    name: Wake word
+    description: >-
+      File name of the wake word model to activate the assistant (default:
+      okay_nabu). The available wake words are the models bundled with the app,
+      the ones downloaded from Home Assistant and your own custom models.
+  wake_word_2:
+    name: Second wake word
+    description: >-
+      File name of the wake word model for the second assistant. Leave empty to
+      use the default of the satellite.
+  voice_pipeline:
+    name: Voice pipeline
+    description: >-
+      Voice pipeline to select at startup: standard or beta. Leave empty to keep
+      the saved selection. The selection can also be changed at runtime from
+      Home Assistant.
+  stop_word:
+    name: Stop word
+    description: >-
+      Wake word to stop the assistant from listening or speaking (default: stop).
+  refractory_seconds:
+    name: Refractory period
+    description: >-
+      Minimum seconds between wake word activations to prevent accidental
+      double-triggers (default: 2.0).
+  continue_conversation_delay:
+    name: Continue conversation delay
+    description: >-
+      Delay seconds before mic opens for continued conversation (default: 0.5).
+  enable_thinking_sound:
+    name: Thinking sound
+    description: >-
+      Play a short processing sound while the assistant is thinking. Can also
+      be toggled at runtime from the Home Assistant device page.
+  enable_continue_conversation_sound:
+    name: Continue conversation sound
+    description: >-
+      Play a short sound when the assistant opens the mic for continued
+      conversation.
+  listen_during_wake_sound:
+    name: Listen during wake sound
+    description: >-
+      Start listening while the wake sound is still playing. Disabled by
+      default.
+  wakeup_sound:
+    name: Wake sound
+    description: >-
+      Path to a custom sound file to play when the wake word is detected. The
+      default is included with linux voice assistant.
+  processing_sound:
+    name: Processing sound
+    description: >-
+      Sound played while assistant is processing (default:
+      `/usr/src/sounds/processing.wav`).
+  timer_sound:
+    name: Timer sound
+    description: >-
+      Sound file played when timer finishes (default:
+      `/usr/src/sounds/timer_finished.flac`).
+  timer_max_ring_seconds:
+    name: Timer max ring seconds
+    description: >-
+      Maximum seconds to ring the timer sound when a timer finishes.
+  mic_volume:
+    name: Microphone volume
+    description: >-
+      Microphone input volume.
+  mic_noise_suppression:
+    name: Microphone noise suppression
+    description: >-
+      Level of noise suppression to apply to the microphone input (0-4, default: 0).
+  mic_auto_gain:
+    name: Microphone auto gain
+    description: >-
+      Level of automatic gain control to apply to the microphone input (0-31, default: 0).
+  enable_zeroconf:
+    name: Announce via mDNS
+    description: >-
+      Announce the satellite on the network via mDNS (default: enabled). Turn
+      this off if you do not want the satellite to open mDNS sockets. Home
+      Assistant still discovers the app through the Supervisor.
+  mpv_player_duck_mode:
+    name: Music ducking mode
+    description: >-
+      What happens to the music of the satellite while the assistant is
+      talking, an announcement is playing or a timer is ringing. `duck` lowers
+      the volume (default), `pause` pauses the music and resumes it afterwards.
+  enable_sendspin_bridge:
+    name: Sendspin bridge
+    description: >-
+      Control a Sendspin player running beside the satellite (for example the
+      Local Audio app) and duck it while the assistant is active (default:
+      enabled). If no Sendspin player is found, this has no effect.
+  sendspin_control_dir:
+    name: Sendspin control directory
+    description: >-
+      Directory that contains the `control.sock` of the Sendspin player
+      (default: `/run/sendspin-cli/socket`). If it contains no `control.sock`, the
+      Local Audio app is detected automatically.
+  sendspin_player_duck_mode:
+    name: Sendspin ducking mode
+    description: >-
+      How the Sendspin player is ducked. `pulse` lowers its PulseAudio stream
+      to 50% (default, needs the Sendspin player to play through the Home
+      Assistant audio system), `duck` lowers the volume of the player and its
+      Sendspin group, `stop` stops the player and restarts it afterwards.
+  button_double_press_sound:
+    name: Button double press sound
+    description: >-
+      Sound played on button double press (default: `sounds/button_double_press.flac`).
+  button_triple_press_sound:
+    name: Button triple press sound
+    description: >-
+      Sound played on button triple press (default: `sounds/button_triple_press.flac`).
+  button_long_press_sound:
+    name: Button long press sound
+    description: >-
+      Sound played on button long press (default: `sounds/button_long_press.flac`).
+  mute_sound:
+    name: Mute sound
+    description: >-
+      Path to a custom sound file to play when the microphone is muted. The
+      default is included with linux voice assistant.
+  unmute_sound:
+    name: Unmute sound
+    description: >-
+      Path to a custom sound file to play when the microphone is unmuted. The
+      default is included with linux voice assistant.
+  pipeline_ended_sound:
+    name: Pipeline ended sound
+    description: >-
+      Sound played when the voice pipeline ends without a response (e.g. no
+      speech detected).
+  preferences_file:
+    name: Preferences file
+    description: >-
+      Path to the JSON file used to persist runtime preferences, such as
+      volume, across restarts.
+  peripheral_host:
+    name: Peripheral API host
+    description: >-
+      Bind address for the peripheral WebSocket API, used to control external
+      LED and button hardware (default: 0.0.0.0).
+  peripheral_port:
+    name: Peripheral API port
+    description: >-
+      TCP port the peripheral WebSocket API listens on (default: 6055).
+  peripheral_volume_step:
+    name: Peripheral volume step
+    description: >-
+      Volume change applied per peripheral button press, between 0.0 and 1.0
+      (default: 0.05).
+  disable_peripheral_api:
+    name: Disable peripheral API
+    description: >-
+      Turn off the peripheral WebSocket API entirely. Enable this if you do not
+      use external LED or button hardware.
+  debug_logging:
+    name: Debug logging
+    description: >-
+      Enable verbose debug logging.
+  enable_colored_debug:
+    name: Colored debug logging
+    description: >-
+      Colorize debug log output by severity. Enabling this also turns on debug
+      logging.
+
+  wake_word_verification_enabled:
+    name: George local verification
+    description: Run Whisper locally on first-stage wake word detections. Requires Standard and Listen during wake sound.
+  wake_word_verification_model:
+    name: Verification model
+    description: Tiny is fastest; Base and Small may be more accurate.
+  wake_word_verification_language:
+    name: Verification language
+    description: Whisper language code (pl for Polish).
+  wake_word_verification_phrases:
+    name: Accepted wake word phrases
+    description: Pipe-separated phrases accepted at the start of the transcription.
+  wake_word_verification_threads:
+    name: Verification CPU threads
+    description: Number of CPU threads used by Whisper.
+  wake_word_verification_buffer_seconds:
+    name: Verification audio buffer
+    description: Seconds of already captured microphone audio used for verification.
+  wake_word_verification_timeout_seconds:
+    name: Verification timeout
+    description: Reject a candidate if verification has not completed within this many seconds.

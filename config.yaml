@@ -1,0 +1,116 @@
+---
+version: 2.2.1-george.1
+slug: george_assist_satellite
+name: George Assist Satellite (Experimental)
+description: Experimental LVA 2.2.1 with local Polish wake word verification
+url: https://github.com/OHF-Voice/apps/blob/main/assist_satellite
+hassio_api: false
+arch:
+  - amd64
+init: false
+discovery:
+  - esphome
+map:
+  - share:rw
+  # Read-only access to the config folders of other apps. Needed to reach the
+  # Sendspin control socket of the Local Audio app (control.sock).
+  - all_addon_configs:ro
+options:
+  name: ""
+  port: 6053
+  audio_input_device: ""
+  audio_input_block_size: 1024
+  audio_output_device: ""
+  music_output_device: ""
+  wake_word: "okay_nabu"
+  wake_word_2: ""
+  voice_pipeline: standard
+  stop_word: "stop"
+  refractory_seconds: 2.0
+  continue_conversation_delay: 0.5
+  enable_continue_conversation_sound: false
+  enable_thinking_sound: false
+  listen_during_wake_sound: true
+  wakeup_sound: "/usr/src/sounds/wake_word_triggered.flac"
+  processing_sound: "/usr/src/sounds/processing.wav"
+  timer_sound: "/usr/src/sounds/timer_finished.flac"
+  timer_max_ring_seconds: 900.0
+  mic_volume: 100
+  mic_noise_suppression: 0
+  mic_auto_gain: 0
+  enable_zeroconf: true
+  mpv_player_duck_mode: "duck"
+  enable_sendspin_bridge: true
+  sendspin_control_dir: "/run/sendspin-cli/socket"
+  sendspin_player_duck_mode: "pulse"
+  peripheral_host: "0.0.0.0"
+  peripheral_port: 6055
+  peripheral_volume_step: 0.05
+  disable_peripheral_api: false
+  debug_logging: false
+  enable_colored_debug: false
+  mute_sound: "/usr/src/sounds/mute_switch_on.flac"
+  unmute_sound: "/usr/src/sounds/mute_switch_off.flac"
+  button_double_press_sound: "/usr/src/sounds/button_double_press.flac"
+  button_triple_press_sound: "/usr/src/sounds/button_triple_press.flac"
+  button_long_press_sound: "/usr/src/sounds/button_long_press.flac"
+  pipeline_ended_sound: "/usr/src/sounds/pipeline_ended_low.flac"
+  preferences_file: "/share/george_assist_satellite/preferences.json"
+  wake_word_verification_enabled: true
+  wake_word_verification_model: tiny
+  wake_word_verification_language: pl
+  wake_word_verification_phrases: "hej george|hey george|hej georg|hey georg|hej dżordż|hej dżordź|hey dżordż|hey dżordź"
+  wake_word_verification_threads: 4
+  wake_word_verification_buffer_seconds: 2.5
+  wake_word_verification_timeout_seconds: 2.0
+schema:
+  name: str?
+  port: int
+  audio_input_device: str?
+  audio_input_block_size: int
+  audio_output_device: str?
+  music_output_device: str?
+  wake_word: str
+  wake_word_2: str?
+  voice_pipeline: "list(standard|beta)?"
+  stop_word: str
+  refractory_seconds: float
+  continue_conversation_delay: float
+  enable_thinking_sound: bool
+  enable_continue_conversation_sound: bool
+  wakeup_sound: str
+  processing_sound: str
+  timer_sound: str
+  timer_max_ring_seconds: float
+  mic_volume: "int(0,100)"
+  mic_noise_suppression: "int(0,4)"
+  mic_auto_gain: "int(0,31)"
+  enable_zeroconf: bool
+  mpv_player_duck_mode: "list(duck|pause)"
+  enable_sendspin_bridge: bool
+  sendspin_control_dir: str
+  sendspin_player_duck_mode: "list(pulse|stop|duck)"
+  peripheral_host: str
+  peripheral_port: int
+  peripheral_volume_step: "float(0,1)"
+  disable_peripheral_api: bool
+  debug_logging: bool
+  enable_colored_debug: bool
+  listen_during_wake_sound: bool
+  mute_sound: str
+  unmute_sound: str
+  button_double_press_sound: str
+  button_triple_press_sound: str
+  button_long_press_sound: str
+  pipeline_ended_sound: str
+  preferences_file: str
+  wake_word_verification_enabled: bool
+  wake_word_verification_model: "list(tiny|base|small)"
+  wake_word_verification_language: str
+  wake_word_verification_phrases: str
+  wake_word_verification_threads: "int(1,12)"
+  wake_word_verification_buffer_seconds: "float(0.5,5)"
+  wake_word_verification_timeout_seconds: "float(0.5,5)"
+audio: true
+host_network: true
+homeassistant: 2026.3.0
